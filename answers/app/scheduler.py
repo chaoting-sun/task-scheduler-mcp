@@ -51,6 +51,7 @@ def worker_loop():
     """Worker pulls jobs from queue and executes them."""
     while True:
         job_id = job_queue.get()
+        print(f"Worker pulling job {job_id}")
         db = SessionLocal()
         try:
             job = db.query(Job).filter(Job.id == job_id).first()
